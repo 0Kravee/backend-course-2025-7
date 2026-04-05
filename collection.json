@@ -1,0 +1,136 @@
+{
+  "info": {
+    "name": "Inventory Service - Lab 6",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "base_url", "value": "http://localhost:3000" },
+    { "key": "item_id", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "POST /register",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/register",
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            { "key": "inventory_name", "value": "Test Item", "type": "text" },
+            { "key": "description", "value": "Test description", "type": "text" },
+            { "key": "photo", "type": "file", "src": "" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "GET /inventory",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/inventory"
+      }
+    },
+    {
+      "name": "GET /inventory/:id",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/inventory/{{item_id}}"
+      }
+    },
+    {
+      "name": "PUT /inventory/:id",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{base_url}}/inventory/{{item_id}}",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"inventory_name\": \"Updated Name\", \"description\": \"Updated description\"}",
+          "options": { "raw": { "language": "json" } }
+        }
+      }
+    },
+    {
+      "name": "DELETE /inventory/:id",
+      "request": {
+        "method": "DELETE",
+        "url": "{{base_url}}/inventory/{{item_id}}"
+      }
+    },
+    {
+      "name": "GET /inventory/:id/photo",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/inventory/{{item_id}}/photo"
+      }
+    },
+    {
+      "name": "PUT /inventory/:id/photo",
+      "request": {
+        "method": "PUT",
+        "url": "{{base_url}}/inventory/{{item_id}}/photo",
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            { "key": "photo", "type": "file", "src": "" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "POST /search",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/search",
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            { "key": "id", "value": "{{item_id}}", "type": "text" },
+            { "key": "includePhoto", "value": "on", "type": "text" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "GET /RegisterForm.html",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/RegisterForm.html"
+      }
+    },
+    {
+      "name": "GET /SearchForm.html",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/SearchForm.html"
+      }
+    },
+    {
+      "name": "POST /register → 400 no name",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/register",
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            { "key": "description", "value": "No name provided", "type": "text" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "GET /inventory/fake-id → 404",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/inventory/fake-id"
+      }
+    },
+    {
+      "name": "DELETE /inventory → 405",
+      "request": {
+        "method": "DELETE",
+        "url": "{{base_url}}/inventory"
+      }
+    }
+  ]
+}
